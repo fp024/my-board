@@ -73,7 +73,7 @@ class BoardControllerTest {
                 MockMvcRequestBuilders.post("/board/register")
                     .param("boardVO.title", "테스트 새글 제목")
                     .param("boardVO.content", "테스트 새글 내용")
-                    .param("boardVO.writer", "useer00"))
+                    .param("boardVO.writer", "user00"))
             .andReturn()
             .getModelAndView()
             .getViewName();
