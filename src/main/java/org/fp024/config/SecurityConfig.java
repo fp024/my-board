@@ -24,27 +24,24 @@ public class SecurityConfig {
 
   @Bean
   public SecurityFilterChain filterChain(HttpSecurity http) {
-    http.formLogin(
-        formLoginConfigurer ->
-            formLoginConfigurer
-                .loginPage("/customLogin")
-                .loginProcessingUrl("/login")
-                .defaultSuccessUrl("/board/list"));
+    http.formLogin(formLoginConfigurer ->
+        formLoginConfigurer
+            .loginPage("/customLogin")
+            .loginProcessingUrl("/login")
+            .defaultSuccessUrl("/board/list"));
 
-    http.logout(
-        logoutConfigurer ->
-            logoutConfigurer
-                .logoutUrl("/logout")
-                .invalidateHttpSession(true)
-                .deleteCookies("remember-me", "JSESSIONID")
-                .logoutSuccessUrl("/board/list"));
+    http.logout(logoutConfigurer ->
+        logoutConfigurer
+            .logoutUrl("/logout")
+            .invalidateHttpSession(true)
+            .deleteCookies("remember-me", "JSESSIONID")
+            .logoutSuccessUrl("/board/list"));
 
-    http.rememberMe(
-        rememberMeConfigurer ->
-            rememberMeConfigurer
-                .key("fp024")
-                .tokenRepository(persistentTokenRepository())
-                .tokenValiditySeconds((int) TimeUnit.DAYS.toSeconds(7)));
+    http.rememberMe(rememberMeConfigurer ->
+        rememberMeConfigurer
+            .key("fp024")
+            .tokenRepository(persistentTokenRepository())
+            .tokenValiditySeconds((int) TimeUnit.DAYS.toSeconds(7)));
 
     return http.build();
   }
@@ -59,6 +56,8 @@ public class SecurityConfig {
     return PasswordEncoderFactories.createDelegatingPasswordEncoder();
   }
 
+  // FIXME: Spring Security에서 JdbcDaoSupport 기반 JdbcTokenRepositoryImpl 공식 대체 시 마이그레이션 필요
+  @SuppressWarnings("removal")
   @Bean
   public PersistentTokenRepository persistentTokenRepository() {
     JdbcTokenRepositoryImpl jdbcTokenRepository = new JdbcTokenRepositoryImpl();
